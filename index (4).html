@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ежегодная премия КШС — Первый Московский Кадетский Корпус</title>
+    <style>
+        :root {
+            --bg-dark: #0b132b;
+            --bg-card: #1c2541;
+            --bg-card-hover: #253156;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f1c40f;
+            --text-main: #f8f9fa;
+            --text-muted: #adb5bd;
+            --border-color: #3a506b;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(180deg, #070d1f 0%, var(--bg-dark) 100%);
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 32px 20px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: #0b132b;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .btn-danger {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #ff7675;
+            border: 1px solid var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Блок предложения кандидата */
+        .nomination-proposal {
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 36px;
+        }
+
+        .nomination-proposal h2 {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .nomination-proposal p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+
+        .proposal-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .proposal-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        input, select {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* Карточки номинаций */
+        .category-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 12px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .voted-badge {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: var(--success);
+            border: 1px solid var(--success);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .candidates-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .candidate-item {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .candidate-item.selected {
+            border: 2px solid var(--success);
+            background-color: rgba(46, 204, 113, 0.06);
+        }
+
+        .candidate-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .candidate-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .vote-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .vote-count {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Модальные окна */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            border-radius: 14px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 28px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h3 {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+        }
+
+        .close-btn {
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            padding: 0 6px;
+        }
+
+        .admin-section {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .admin-section h4 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .admin-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--accent-gold);
+            color: #0b132b;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Первый Московский Кадетский Корпус</div>
+    <h1 id="siteTitle">Ежегодная премия КШС</h1>
+    <p class="subtitle" id="siteSubtitle">Анонимное голосование за лучших кадет, командиров и наставников по итогам учебного года.</p>
+    <div class="top-controls">
+        <button class="btn-gold" onclick="openResultsModal()">Результаты голосования</button>
+        <button class="btn-outline" onclick="openAdminLogin()">Панель организатора</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Форма предложения кандидата -->
+    <section class="nomination-proposal">
+        <h2>Предложить своего кандидата</h2>
+        <p>Не нашли достойного претендента в списке? Добавьте его в нужную номинацию прямо сейчас.</p>
+        <form class="proposal-form" onsubmit="proposeCandidate(event)">
+            <select id="proposalCategory" required></select>
+            <input type="text" id="proposalName" placeholder="ФИО и взвод / должность" required maxlength="80">
+            <button type="submit" class="btn-gold">Добавить кандидата</button>
+        </form>
+    </section>
+
+    <!-- Список номинаций -->
+    <main id="categoriesContainer"></main>
+</div>
+
+<!-- Модальное окно: Результаты и экспорт -->
+<div class="modal-backdrop" id="resultsModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Текущие результаты</h3>
+            <button class="close-btn" onclick="closeModal('resultsModal')">&times;</button>
+        </div>
+        <div id="resultsContent"></div>
+        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-gold" onclick="exportCSV()">Скачать таблицу (CSV)</button>
+            <button class="btn-outline" onclick="closeModal('resultsModal')">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: Вход в панель организатора -->
+<div class="modal-backdrop" id="loginModal">
+    <div class="modal" style="max-width: 400px;">
+        <div class="modal-header">
+            <h3>Вход для организатора</h3>
+            <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Введите пароль администратора для редактирования номинаций, заголовков и сброса голосов (пароль по умолчанию: <b>kshs2026</b>).
+        </p>
+        <form onsubmit="checkAdminPassword(event)">
+            <input type="password" id="adminPasswordInput" placeholder="Пароль" required style="margin-bottom: 14px;">
+            <button type="submit" class="btn-gold" style="width: 100%;">Войти</button>
+        </form>
+    </div>
+</div>
+
+<!-- Модальное окно: Панель организатора -->
+<div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Панель управления премией</h3>
+            <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+        </div>
+
+        <div class="admin-section" style="margin-top: 0; border-top: none; padding-top: 0;">
+            <h4>Тексты шапки сайта</h4>
+            <div class="admin-row">
+                <input type="text" id="editTitleInput" placeholder="Заголовок премии">
+            </div>
+            <div class="admin-row">
+                <input type="text" id="editSubtitleInput" placeholder="Описание под заголовком">
+            </div>
+            <button class="btn-gold" onclick="saveHeaderTexts()">Сохранить тексты</button>
+        </div>
+
+        <div class="admin-section">
+            <h4>Добавить новую номинацию</h4>
+            <div class="admin-row">
+                <input type="text" id="newCategoryInput" placeholder="Название номинации (например: Спортсмен года)">
+                <button class="btn-gold" onclick="addCategory()">Добавить</button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h4>Управление номинациями и кандидатами</h4>
+            <div id="adminManageList"></div>
+        </div>
+
+        <div class="admin-section">
+            <h4>Интеграция с Google Таблицей (необязательно)</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">
+                Вставьте URL веб-приложения Google Apps Script, чтобы голоса отправлялись в общую таблицу.
+            </p>
+            <div class="admin-row">
+                <input type="url" id="googleScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+                <button class="btn-outline" onclick="saveScriptUrl()">Сохранить URL</button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h4>Сброс данных</h4>
+            <button class="btn-danger" onclick="resetAllVotes()">Сбросить все голоса на этом устройстве</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Голос учтён!</div>
+
+<script>
+    const ADMIN_PASSWORD = "kshs2026";
+    const STORAGE_KEY = "kshs_award_data_v2";
+    const VOTES_KEY = "kshs_user_votes_v2";
+
+    const defaultData = {
+        title: "Ежегодная премия КШС",
+        subtitle: "Анонимное голосование за лучших кадет, командиров и наставников по итогам учебного года.",
+        scriptUrl: "",
+        categories: [
+            {
+                id: "cat_1",
+                title: "Кадет года",
+                candidates: [
+                    { id: "c_1", name: "Иванов Александр", desc: "10 «А» взвод — отличник учёбы и строевой подготовки", votes: 0 },
+                    { id: "c_2", name: "Смирнов Дмитрий", desc: "11 «Б» взвод — призёр олимпиад и спортивных соревнований", votes: 0 }
+                ]
+            },
+            {
+                id: "cat_2",
+                title: "Лучший командир взвода",
+                candidates: [
+                    { id: "c_3", name: "Кузнецов Артём", desc: "Вице-сержант, 10 «В» взвод", votes: 0 },
+                    { id: "c_4", name: "Соколов Максим", desc: "Младший вице-сержант, 9 «А» взвод", votes: 0 }
+                ]
+            },
+            {
+                id: "cat_3",
+                title: "Прорыв года",
+                candidates: [
+                    { id: "c_5", name: "Попов Кирилл", desc: "8 «Б» взвод — активный участник кадетских сборов", votes: 0 },
+                    { id: "c_6", name: "Лебедев Егор", desc: "9 «В» взвод — капитан сборной по волейболу", votes: 0 }
+                ]
+            }
+        ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+    let userVotes = JSON.parse(localStorage.getItem(VOTES_KEY)) || {};
+
+    function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        localStorage.setItem(VOTES_KEY, JSON.stringify(userVotes));
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function renderApp() {
+        document.getElementById("siteTitle").textContent = appData.title;
+        document.getElementById("siteSubtitle").textContent = appData.subtitle;
+
+        // Заполнение выпадающего списка номинаций в форме предложения
+        const select = document.getElementById("proposalCategory");
+        select.innerHTML = "";
+        appData.categories.forEach(cat => {
+            const option = document.createElement("option");
+            option.value = cat.id;
+            option.textContent = cat.title;
+            select.appendChild(option);
+        });
+
+        // Отрисовка номинаций и кандидатов
+        const container = document.getElementById("categoriesContainer");
+        container.innerHTML = "";
+
+        appData.categories.forEach(cat => {
+            const votedCandidateId = userVotes[cat.id];
+            const card = document.createElement("section");
+            card.className = "category-card";
+
+            let candidatesHtml = cat.candidates.map(cand => {
+                const isSelected = votedCandidateId === cand.id;
+                return `
+                    <div class="candidate-item ${isSelected ? 'selected' : ''}">
+                        <div>
+                            <div class="candidate-name">${escapeHtml(cand.name)}</div>
+                            ${cand.desc ? `<div class="candidate-desc">${escapeHtml(cand.desc)}</div>` : ''}
+                        </div>
+                        <div class="vote-footer">
+                            <span class="vote-count">Голосов: ${cand.votes}</span>
+                            <button class="${isSelected ? 'btn-outline' : 'btn-gold'}" onclick="castVote('${cat.id}', '${cand.id}')">
+                                ${isSelected ? 'Ваш выбор ✓' : 'Голосовать'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            card.innerHTML = `
+                <div class="category-header">
+                    <h3 class="category-title">${escapeHtml(cat.title)}</h3>
+                    ${votedCandidateId ? '<span class="voted-badge">Голос учтён</span>' : ''}
+                </div>
+                <div class="candidates-list">
+                    ${candidatesHtml || '<p style="color: var(--text-muted);">Пока нет кандидатов. Предложите первого в форме выше!</p>'}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function castVote(categoryId, candidateId) {
+        const category = appData.categories.find(c => c.id === categoryId);
+        if (!category) return;
+
+        const prevCandidateId = userVotes[categoryId];
+        if (prevCandidateId === candidateId) {
+            showToast("Вы уже проголосовали за этого кандидата");
+            return;
+        }
+
+        // Если пользователь переголосовал в этой номинации, снимаем старый голос
+        if (prevCandidateId) {
+            const prevCand = category.candidates.find(c => c.id === prevCandidateId);
+            if (prevCand && prevCand.votes > 0) prevCand.votes--;
+        }
+
+        const newCand = category.candidates.find(c => c.id === candidateId);
+        if (newCand) {
+            newCand.votes++;
+            userVotes[categoryId] = candidateId;
+            saveData();
+            renderApp();
+            showToast("Ваш анонимный голос учтён!");
+            sendToGoogleSheets({ action: "vote", category: category.title, candidate: newCand.name });
+        }
+    }
+
+    function proposeCandidate(event) {
+        event.preventDefault();
+        const catId = document.getElementById("proposalCategory").value;
+        const nameInput = document.getElementById("proposalName");
+        const name = nameInput.value.trim();
+        if (!name) return;
+
+        const category = appData.categories.find(c => c.id === catId);
+        if (!category) return;
+
+        const newCandidate = {
+            id: "cand_" + Date.now(),
+            name: name,
+            desc: "Предложен участниками голосования",
+            votes: 0
+        };
+
+        category.candidates.push(newCandidate);
+        saveData();
+        nameInput.value = "";
+        renderApp();
+        showToast("Кандидат добавлен в список!");
+        sendToGoogleSheets({ action: "propose", category: category.title, candidate: name });
+    }
+
+    function sendToGoogleSheets(payload) {
+        if (!appData.scriptUrl) return;
+        fetch(appData.scriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }).catch(() => {});
+    }
+
+    // Модальные окна
+    function openModal(id) {
+        document.getElementById(id).classList.add("active");
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove("active");
+    }
+
+    function openResultsModal() {
+        const container = document.getElementById("resultsContent");
+        container.innerHTML = appData.categories.map(cat => {
+            const totalVotes = cat.candidates.reduce((sum, c) => sum + c.votes, 0);
+            const sorted = [...cat.candidates].sort((a, b) => b.votes - a.votes);
+            const rows = sorted.map(c => {
+                const pct = totalVotes > 0 ? Math.round((c.votes / totalVotes) * 100) : 0;
+                return `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+                    <span>${escapeHtml(c.name)}</span>
+                    <strong style="color:var(--accent-gold);">${c.votes} (${pct}%)</strong>
+                </div>`;
+            }).join("");
+            return `<div style="margin-bottom:18px;">
+                <h4 style="color:#fff; margin-bottom:6px;">${escapeHtml(cat.title)}</h4>
+                ${rows || '<p style="color:var(--text-muted); font-size:0.9rem;">Нет кандидатов</p>'}
+            </div>`;
+        }).join("");
+        openModal("resultsModal");
+    }
+
+    function exportCSV() {
+        let csv = "\uFEFFНоминация;Кандидат;Описание;Голоса\n";
+        appData.categories.forEach(cat => {
+            cat.candidates.forEach(c => {
+                csv += `"${cat.title.replace(/"/g, '""')}";"${c.name.replace(/"/g, '""')}";"${(c.desc || '').replace(/"/g, '""')}";${c.votes}\n`;
+            });
+        });
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "rezultaty_premii_kshs.csv";
+        link.click();
+    }
+
+    // Админ-панель
+    function openAdminLogin() {
+        document.getElementById("adminPasswordInput").value = "";
+        openModal("loginModal");
+    }
+
+    function checkAdminPassword(event) {
+        event.preventDefault();
+        const input = document.getElementById("adminPasswordInput").value;
+        if (input === ADMIN_PASSWORD) {
+            closeModal("loginModal");
+            renderAdminPanel();
+            openModal("adminModal");
+        } else {
+            alert("Неверный пароль организатора");
+        }
+    }
+
+    function renderAdminPanel() {
+        document.getElementById("editTitleInput").value = appData.title;
+        document.getElementById("editSubtitleInput").value = appData.subtitle;
+        document.getElementById("googleScriptUrlInput").value = appData.scriptUrl || "";
+
+        const list = document.getElementById("adminManageList");
+        list.innerHTML = appData.categories.map(cat => `
+            <div style="background:var(--bg-dark); padding:12px; border-radius:8px; margin-bottom:12px; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <strong style="color:var(--accent-gold);">${escapeHtml(cat.title)}</strong>
+                    <button class="btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="deleteCategory('${cat.id}')">Удалить номинацию</button>
+                </div>
+                ${cat.candidates.map(c => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; padding:4px 0;">
+                        <span>${escapeHtml(c.name)} (${c.votes} гол.)</span>
+                        <button class="btn-outline" style="padding:2px 8px; font-size:0.75rem;" onclick="deleteCandidate('${cat.id}', '${c.id}')">Удалить</button>
+                    </div>
+                `).join("")}
+            </div>
+        `).join("");
+    }
+
+    function saveHeaderTexts() {
+        const title = document.getElementById("editTitleInput").value.trim();
+        const subtitle = document.getElementById("editSubtitleInput").value.trim();
+        if (title) appData.title = title;
+        if (subtitle) appData.subtitle = subtitle;
+        saveData();
+        renderApp();
+        showToast("Заголовки обновлены");
+    }
+
+    function addCategory() {
+        const input = document.getElementById("newCategoryInput");
+        const title = input.value.trim();
+        if (!title) return;
+        appData.categories.push({
+            id: "cat_" + Date.now(),
+            title: title,
+            candidates: []
+        });
+        input.value = "";
+        saveData();
+        renderApp();
+        renderAdminPanel();
+        showToast("Номинация добавлена");
+    }
+
+    function deleteCategory(catId) {
+        if (!confirm("Удалить эту номинацию вместе со всеми кандидатами?")) return;
+        appData.categories = appData.categories.filter(c => c.id !== catId);
+        saveData();
+        renderApp();
+        renderAdminPanel();
+    }
+
+    function deleteCandidate(catId, candId) {
+        const cat = appData.categories.find(c => c.id === catId);
+        if (!cat) return;
+        cat.candidates = cat.candidates.filter(c => c.id !== candId);
+        saveData();
+        renderApp();
+        renderAdminPanel();
+    }
+
+    function saveScriptUrl() {
+        appData.scriptUrl = document.getElementById("googleScriptUrlInput").value.trim();
+        saveData();
+        showToast("Ссылка на Google Таблицу сохранена");
+    }
+
+    function resetAllVotes() {
+        if (!confirm("Вы уверены, что хотите обнулить все голоса?")) return;
+        appData.categories.forEach(cat => {
+            cat.candidates.forEach(c => c.votes = 0);
+        });
+        userVotes = {};
+        saveData();
+        renderApp();
+        renderAdminPanel();
+        showToast("Все голоса обнулены");
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    renderApp();
+</script>
+
+</body>
+</html>
